@@ -2,12 +2,12 @@ import os
 from typing import Type
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import BaseMessage
-from langchain_core.prompts import PromptTemplate
-from pydantic import BaseModel, Field
-import logging
+from pydantic import BaseModel
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
 class LLM:
     def __init__(self, model: str, api_key: str = os.getenv('GOOGLE_API_KEY')):
         self._model = ChatGoogleGenerativeAI(

@@ -1,0 +1,437 @@
+@prefix : <http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:mapping--1555927722> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery """SELECT GradeID, ContinuosAssScore, FinalExamScore, Result, Semester, AcademyYear, TestTime, student_id, course_id
+FROM trainingprogram_grade"""
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "GradeID";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :gradeID
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "TestTime";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :testTime
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Student_{student_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :achievedByStudent
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Semester";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :gradeAwardedInSemesterName
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "FinalExamScore";
+          rr:datatype xsd:float;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :finalExamScore
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Course_{course_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :forCourse
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "AcademyYear";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :gradeAwardedInAcademicYear
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Result";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :gradeResult
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "ContinuosAssScore";
+          rr:datatype xsd:float;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :continuousAssessmentScore
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :Grade;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Grade_{GradeID}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping-339398434> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery """SELECT StudentID, StudentCode, AcademicYear, Fullname, Dob, Gender, Address, Email, Phone, major_id, class
+FROM trainingprogram_student;"""
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "class";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :className
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "StudentCode";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :studentID
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Major_{major_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :studiesMajor
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "AcademicYear";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :academicEnrollmentYear
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Fullname";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :studentFullName
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Dob";
+          rr:datatype xsd:date;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :dateOfBirth
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Phone";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :studentPhone
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Gender";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :studentGender
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Address";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :studentAddress
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Email";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :studentEmail
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :Student;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Student_{StudentID}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping-565199748> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery "select * from trainingprogram_course"
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "project_hours";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :projectHours
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "course_name";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :courseName
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "course_id";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :courseID
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "credits";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :credits
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "practice_hours";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :practiceHours
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "theory_hours";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :theoryHours
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :Course;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Course_{course_id}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping-1778846247> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery """SELECT id, program_id, course_id, semester, course_type, option_G_id
+FROM trainingprogram_coursetrainingprogram;"""
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#OptionalGroup_{option_G_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :partOfOptionalGroup
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "semester";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :stipulatedSemester
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#TrainingProgram_{program_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :linksProgram
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "course_type";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :requirementType
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "id";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :linkID
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Course_{course_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :linksCourse
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :ProgramCourseLink;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#PCL_{program_id}_{course_id}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping--922426602> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery "SELECT id, course_type, group_name, description, min_credits FROM trainingprogram_optionalgroup"
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "course_type";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :courseType
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "min_credits";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :minCreditsRequired
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "group_name";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :optionalGroupName
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "id";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :optionalGroupID
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "description";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :optionalGroupDescription
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :OptionalGroup;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#OptionalGroup_{id}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping-731327553> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery "select program_id, program_name, major_id, StartYear from trainingprogram_trainingprogram"
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "StartYear";
+          rr:datatype xsd:integer;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :startYear
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Major_{major_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :offeredByMajor
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "program_name";
+          rr:termType rr:Literal
+        ];
+      rr:predicate :programName
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "program_id";
+          rr:termType rr:Literal
+        ];
+      rr:predicate :programID
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :TrainingProgram;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#TrainingProgram_{program_id}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping--1422741291> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery "select major_id, major_name, faculty_id from trainingprogram_major;"
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Faculty_{faculty_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :belongsToFaculty
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "major_id";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :majorID
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "major_name";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :majorName
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :Major;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Major_{major_id}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping--787993855> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery "select faculty_id, faculty_name, Phone, Email, Address from trainingprogram_faculty;"
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Address";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :facultyAddress
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "faculty_name";
+          rr:termType rr:Literal
+        ];
+      rr:predicate :facultyName
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Phone";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :facultyPhone
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "Email";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :facultyEmail
+    ], [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:column "faculty_id";
+          rr:datatype xsd:string;
+          rr:termType rr:Literal
+        ];
+      rr:predicate :facultyID
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:class :Faculty;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Faculty_{faculty_id}";
+      rr:termType rr:IRI
+    ] .
+
+<urn:mapping--403420891> a rr:TriplesMap;
+  rr:logicalTable [ a rr:R2RMLView;
+      rr:sqlQuery "select * from trainingprogram_course_prerequisites;"
+    ];
+  rr:predicateObjectMap [ a rr:PredicateObjectMap;
+      rr:objectMap [ a rr:ObjectMap, rr:TermMap;
+          rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Course_{to_course_id}";
+          rr:termType rr:IRI
+        ];
+      rr:predicate :hasPrerequisite
+    ];
+  rr:subjectMap [ a rr:SubjectMap, rr:TermMap;
+      rr:template "http://www.semanticweb.org/admin/ontologies/2025/4/university-ontology-31#Course_{from_course_id}";
+      rr:termType rr:IRI
+    ] .
+
