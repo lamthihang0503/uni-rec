@@ -25,9 +25,9 @@ def get_optional(student_id: str):
     return recom_opt.recommend_optional_courses(student_id)
 
 @router.get("/next/{course_id}", response_model=List[CourseRecommendation])
-def get_nexts(course_id: str):
-    """Liệt kê các khóa học tiếp theo của một môn học."""
-    return recom_pres.recommend_next_courses(course_id)
+def get_nexts(student_id: str):
+    """Liệt kê các khóa học tiếp theo của một sinh viên."""
+    return recom_pres.recommend_next_courses(student_id)
 
 @router.get("/retake/{student_id}", response_model=List[CourseRecommendation])
 def get_retake(student_id: str):
